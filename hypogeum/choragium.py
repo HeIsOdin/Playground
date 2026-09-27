@@ -379,7 +379,7 @@ class DockerInstanceProvider:
             image=config["image"],
             detach=True,
             name=self._name(instance),
-            environment=config["environment"],
+            environment=config["environment"] | {'FLAG': instance['flag']},
             labels=self._labels(instance),
             ports={port_key: None},
             network=self.network,

@@ -275,7 +275,7 @@ def claim_next_instance(provider_name: str) -> dict | None:
 
     query = sql.SQL("""
         WITH candidate AS (
-            SELECT instance.sid, instance.cid, instance.pid, challenge.instance_config
+            SELECT instance.sid, instance.cid, instance.pid, challenge.flag, challenge.instance_config
             FROM {instances_table} AS instance
             JOIN {challenges_table} AS challenge
               ON challenge.sid = instance.sid AND challenge.cid = instance.cid
@@ -294,7 +294,7 @@ def claim_next_instance(provider_name: str) -> dict | None:
             instance.host, instance.port,
             instance.started_at, instance.paused_at, instance.expires_at,
             instance.claim_id, instance.claimed_at,
-            candidate.instance_config;
+            candidate.instance_config, candidate.flag;
     """).format(
         instances_table=sql.Identifier(instances_table),
         challenges_table=sql.Identifier(challenges_table),
