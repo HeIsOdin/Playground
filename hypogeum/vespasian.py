@@ -118,7 +118,7 @@ def _create_challenges_table(cursor: psycopg2.extensions.cursor) -> None:
                 prerequisite BIGINT,
                 flag VARCHAR(255) NOT NULL,
                 requires_instance BOOLEAN NOT NULL DEFAULT FALSE,
-                instance_config JSONB NOT NULL DEFAULT '{}'::JSONB,
+                instance_config JSONB NOT NULL DEFAULT '{{}}'::JSONB,
                 file_url VARCHAR(2048),
                 PRIMARY KEY (sid, cid),
                 FOREIGN KEY (sid, prerequisite) REFERENCES {}(sid, cid) ON DELETE SET NULL
@@ -132,7 +132,7 @@ def _create_challenges_table(cursor: psycopg2.extensions.cursor) -> None:
     cursor.execute(
         sql.SQL("""
             ALTER TABLE {}
-            ADD COLUMN IF NOT EXISTS instance_config JSONB NOT NULL DEFAULT '{}'::JSONB;
+            ADD COLUMN IF NOT EXISTS instance_config JSONB NOT NULL DEFAULT '{{}}'::JSONB;
         """).format(sql.Identifier(table_name))
     )
 
@@ -254,7 +254,7 @@ def _create_instances_table(cursor: psycopg2.extensions.cursor) -> None:
                 pid UUID REFERENCES {}(pid) ON DELETE CASCADE,
                 provider VARCHAR(50) NOT NULL DEFAULT 'docker',
                 provider_instance_id VARCHAR(255),
-                provider_metadata JSONB NOT NULL DEFAULT '{}'::JSONB,
+                provider_metadata JSONB NOT NULL DEFAULT '{{}}'::JSONB,
                 last_error TEXT,
                 host VARCHAR(255),
                 port INTEGER,
@@ -283,7 +283,7 @@ def _create_instances_table(cursor: psycopg2.extensions.cursor) -> None:
             ALTER TABLE {}
                 ADD COLUMN IF NOT EXISTS provider VARCHAR(50) NOT NULL DEFAULT 'docker',
                 ADD COLUMN IF NOT EXISTS provider_instance_id VARCHAR(255),
-                ADD COLUMN IF NOT EXISTS provider_metadata JSONB NOT NULL DEFAULT '{}'::JSONB,
+                ADD COLUMN IF NOT EXISTS provider_metadata JSONB NOT NULL DEFAULT '{{}}'::JSONB,
                 ADD COLUMN IF NOT EXISTS last_error TEXT;
         """).format(sql.Identifier(table_name))
     )
